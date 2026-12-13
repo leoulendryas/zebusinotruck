@@ -9,12 +9,12 @@ export function Hero() {
       {/* studio spotlight behind the 3D parts */}
       <div
         aria-hidden="true"
-        className="absolute -right-[10%] top-0 -z-10 h-[120%] w-[85%] bg-[radial-gradient(closest-side,#ffffff_0%,rgba(255,255,255,0.7)_45%,rgba(243,244,246,0)_100%)]"
+        className="absolute right-0 top-0 -z-10 h-[120%] w-full bg-[radial-gradient(closest-side,#ffffff_0%,rgba(255,255,255,0.7)_45%,rgba(243,244,246,0)_100%)] lg:-right-[10%] lg:w-[85%]"
       />
 
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid items-center gap-4 lg:min-h-[44rem] lg:grid-cols-12">
-          <div className="relative z-10 pb-4 pt-10 lg:col-span-6 lg:py-20">
+        <div className="grid grid-cols-1 items-center gap-4 lg:min-h-[44rem] lg:grid-cols-12">
+          <div className="relative z-10 min-w-0 pb-4 pt-8 sm:pt-10 lg:col-span-6 lg:py-20">
             <h1
               className="enter display text-[clamp(2.5rem,5.2vw,4.6rem)]"
               style={{ ["--delay" as string]: "80ms" }}
@@ -55,7 +55,7 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="relative -mx-5 h-[22rem] sm:-mx-8 sm:h-[30rem] lg:col-span-6 lg:mx-0 lg:-mr-[14vw] lg:h-[40rem]">
+          <div className="relative -mx-5 h-[20rem] min-w-0 sm:-mx-8 sm:h-[28rem] lg:col-span-6 lg:mx-0 lg:-mr-[14vw] lg:h-[40rem]">
             <HeroScene />
           </div>
         </div>

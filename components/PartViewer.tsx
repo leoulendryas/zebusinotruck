@@ -2,7 +2,7 @@
 
 import { Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import * as THREE from "three";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import type { ProductId } from "@/lib/data";
 import type { ProductSlug } from "@/lib/products";
 import { Studio } from "./three/shared";
@@ -19,11 +19,17 @@ function Rotator({
   children: ReactNode;
 }) {
   const g = useRef<THREE.Group>(null!);
+  const { viewport } = useThree();
+  const scale = Math.min(1, viewport.width / 4.6, viewport.height / 3.7);
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.05);
     g.current.rotation.y = getAngle(dt);
   });
-  return <group ref={g}>{children}</group>;
+  return (
+    <group ref={g} scale={scale}>
+      {children}
+    </group>
+  );
 }
 
 export default function PartViewer({ family, product }: { family?: ProductId; product?: ProductSlug }) {
@@ -61,7 +67,7 @@ export default function PartViewer({ family, product }: { family?: ProductId; pr
       ref={wrap}
       role="img"
       aria-label="Interactive 3D model. Drag sideways to rotate."
-      className="relative aspect-[5/4] w-full cursor-grab touch-pan-y select-none active:cursor-grabbing"
+      className="relative aspect-[4/3] w-full cursor-grab touch-pan-y select-none active:cursor-grabbing sm:aspect-[5/4]"
       onPointerDown={(e) => {
         drag.current.active = true;
         drag.current.lastX = e.clientX;
@@ -81,7 +87,7 @@ export default function PartViewer({ family, product }: { family?: ProductId; pr
     >
       <Canvas
         frameloop={visible ? "always" : "never"}
-        dpr={[1, 1.75]}
+        dpr={[1, 1.5]}
         camera={{ position: [0, 0.4, 6.6], fov: 34 }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
         style={{ pointerEvents: "none" }}

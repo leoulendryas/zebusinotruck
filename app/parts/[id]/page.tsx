@@ -81,8 +81,8 @@ export default async function PartDetailPage({
             </span>
           </div>
 
-          <div className="mt-10 grid items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-8">
+          <div className="mt-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            <div className="min-w-0 lg:col-span-8">
               <div className="mb-6 inline-flex size-16 items-center justify-center rounded-2xl bg-zebu text-white shadow-lift">
                 <ProductIcon id={family.id} className="size-8" strokeWidth={1.75} />
               </div>
@@ -112,7 +112,7 @@ export default async function PartDetailPage({
               </div>
             </div>
 
-            <div className="lg:col-span-4">
+            <div className="min-w-0 lg:col-span-4">
               <div className="rounded-3xl border border-white/12 bg-white/5 p-6 backdrop-blur-sm sm:p-7">
                 <p className="display-sm text-xl">Need this part fast?</p>
                 <p className="mt-2 text-sm text-white/70">
@@ -164,8 +164,8 @@ export default async function PartDetailPage({
               <ProductShowroom items={familyProducts} showFamily={false} />
             </>
           ) : (
-            <div className="grid items-center gap-10 lg:grid-cols-12">
-              <div className="lg:col-span-6">
+            <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-12">
+              <div className="min-w-0 md:col-span-6">
                 <p className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-zebu">
                   <span className="h-px w-6 bg-zebu" aria-hidden="true" />
                   3D System Model
@@ -178,7 +178,7 @@ export default async function PartDetailPage({
                   with your truck model or OEM part number for exact stock availability.
                 </p>
               </div>
-              <div className="lg:col-span-6">
+              <div className="min-w-0 md:col-span-6">
                 <div className="relative overflow-hidden rounded-3xl bg-[radial-gradient(closest-side,#ffffff,#eceef1)] shadow-lift ring-1 ring-line">
                   <PartViewerLoader family={family.id} />
                 </div>
@@ -236,7 +236,7 @@ export default async function PartDetailPage({
           </ul>
 
           {/* Quality / Dispatch assurance strip */}
-          <div className="mt-14 grid gap-6 rounded-3xl bg-white p-8 ring-1 ring-line md:grid-cols-2 sm:p-10">
+          <div className="mt-14 grid gap-6 rounded-3xl bg-white p-6 ring-1 ring-line md:grid-cols-2 sm:p-10">
             <div className="flex items-start gap-4">
               <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-zebu/10 text-zebu">
                 <ShieldCheck className="size-6" aria-hidden="true" />

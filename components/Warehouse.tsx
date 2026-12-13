@@ -85,20 +85,20 @@ export function Warehouse() {
             Ethiopia and a growing network across the region.
           </p>
 
-          <dl className="mt-12 grid grid-cols-3 gap-6 border-t border-white/15 pt-8">
+          <dl className="mt-12 grid grid-cols-3 gap-3 border-t border-white/15 pt-8 sm:gap-6">
             <div>
-              <dt className="text-sm text-white/60">Serving since</dt>
-              <dd className="display mt-2 text-[clamp(1.9rem,3.6vw,3rem)]">{site.established}</dd>
+              <dt className="text-xs text-white/60 sm:text-sm">Serving since</dt>
+              <dd className="display mt-2 whitespace-nowrap text-[clamp(1.4rem,3.6vw,3rem)]">{site.established}</dd>
             </div>
             <div>
-              <dt className="text-sm text-white/60">Warehouse space</dt>
-              <dd className="display mt-2 text-[clamp(1.9rem,3.6vw,3rem)]">
+              <dt className="text-xs text-white/60 sm:text-sm">Warehouse space</dt>
+              <dd className="display mt-2 whitespace-nowrap text-[clamp(1.4rem,3.6vw,3rem)]">
                 <Counter to={site.warehouseM2} suffix=" m²" />
               </dd>
             </div>
             <div>
-              <dt className="text-sm text-white/60">Part families</dt>
-              <dd className="display mt-2 text-[clamp(1.9rem,3.6vw,3rem)]">
+              <dt className="text-xs text-white/60 sm:text-sm">Part families</dt>
+              <dd className="display mt-2 whitespace-nowrap text-[clamp(1.4rem,3.6vw,3rem)]">
                 <Counter to={products.length} />
               </dd>
             </div>

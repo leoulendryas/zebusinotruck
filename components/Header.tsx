@@ -58,7 +58,7 @@ export function Header() {
           : "bg-white/80 shadow-[0_1px_0_rgba(217,221,227,0.5)] backdrop-blur-md"
       }`}
     >
-      <div className="mx-auto flex h-[4.25rem] max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
+      <div className="mx-auto flex h-[4.25rem] max-w-7xl items-center justify-between gap-3 px-5 sm:gap-6 sm:px-8">
         <Link href="/" aria-label="Zebu Trading, home" className="shrink-0" onClick={() => setOpen(false)}>
           <Logo className="h-10" />
         </Link>
@@ -135,7 +135,7 @@ export function Header() {
                   href={item.href}
                   onClick={() => setOpen(false)}
                   aria-current={active ? "page" : undefined}
-                  className={`display-sm border-b border-white/10 py-5 text-3xl ${
+                  className={`display-sm border-b border-white/10 py-4 text-2xl sm:py-5 sm:text-3xl ${
                     active ? "text-zebu" : "text-white"
                   }`}
                 >

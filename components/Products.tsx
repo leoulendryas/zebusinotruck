@@ -83,7 +83,7 @@ export function Products() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <div className="pb-7 pl-[3.75rem] sm:pl-[4.25rem]">
+                    <div className="pb-7 pl-0 sm:pl-[4.25rem]">
                       <p className="measure text-white/75">{p.blurb}</p>
                       <ul className="mt-4 flex flex-wrap gap-2">
                         {p.includes.map((item) => (

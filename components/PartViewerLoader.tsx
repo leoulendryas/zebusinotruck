@@ -8,7 +8,7 @@ import { ProductIcon } from "./icons";
 
 function Fallback({ id }: { id?: ProductId }) {
   return (
-    <div className="grid aspect-[5/4] w-full place-items-center" aria-hidden="true">
+    <div className="grid aspect-[4/3] w-full place-items-center sm:aspect-[5/4]" aria-hidden="true">
       {id && <ProductIcon id={id} className="size-28 text-ink/15" strokeWidth={1} />}
     </div>
   );
@@ -26,7 +26,7 @@ class Boundary extends Component<{ id?: ProductId; children: ReactNode }, { fail
 
 const Viewer = dynamic(() => import("./PartViewer"), {
   ssr: false,
-  loading: () => <div className="aspect-[5/4] w-full" aria-hidden="true" />,
+  loading: () => <div className="aspect-[4/3] w-full sm:aspect-[5/4]" aria-hidden="true" />,
 });
 
 export function PartViewerLoader({ family, product }: { family?: ProductId; product?: ProductSlug }) {

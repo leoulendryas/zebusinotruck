@@ -81,8 +81,8 @@ export function PartsCatalog() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Search & filter bar */}
         <div className="rounded-3xl bg-white p-5 shadow-lift ring-1 ring-line sm:p-6">
-          <div className="grid gap-4 lg:grid-cols-12 lg:items-center">
-            <div className="relative lg:col-span-6">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-center">
+            <div className="relative min-w-0 lg:col-span-6">
               <Search
                 className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-steel"
                 aria-hidden="true"
@@ -111,7 +111,7 @@ export function PartsCatalog() {
               )}
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 lg:col-span-6 lg:justify-end">
+            <div className="flex min-w-0 flex-wrap items-center gap-2 lg:col-span-6 lg:justify-end">
               <span className="mr-1 text-sm font-medium text-steel">Truck:</span>
               {(["All", ...truckModels] as const).map((model) => {
                 const active = selectedModel === model;
@@ -134,7 +134,7 @@ export function PartsCatalog() {
           </div>
 
           {/* Family filter pills */}
-          <div className="mt-5 flex gap-2 overflow-x-auto border-t border-line pt-4 pb-1">
+          <div className="-mx-5 mt-5 flex gap-2 overflow-x-auto border-t border-line px-5 pt-4 pb-1 sm:mx-0 sm:px-0">
             <button
               type="button"
               onClick={() => setSelectedCategory("all")}
@@ -239,7 +239,7 @@ export function PartsCatalog() {
             {filteredFamilies.map((p) => (
               <li
                 key={p.id}
-                className="group flex flex-col justify-between rounded-3xl bg-white p-7 shadow-lift ring-1 ring-line transition-all duration-300 hover:-translate-y-1 hover:ring-ink/20"
+                className="group flex flex-col justify-between rounded-3xl bg-white p-5 shadow-lift ring-1 ring-line transition-all duration-300 hover:-translate-y-1 hover:ring-ink/20 sm:p-7"
               >
                 <div>
                   <div className="flex items-start justify-between gap-4">

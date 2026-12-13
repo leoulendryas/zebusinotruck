@@ -26,12 +26,12 @@ export function ProductShowroom({
   const query = [current.name, current.partNumbers?.[0]].filter(Boolean).join(" ");
 
   return (
-    <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
-      <div className="lg:col-span-7">
+    <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:items-start md:gap-8 lg:gap-12">
+      <div className="min-w-0 md:col-span-6 lg:col-span-7">
         <div className="relative overflow-hidden rounded-3xl bg-[radial-gradient(closest-side,#ffffff,#eceef1)] shadow-lift ring-1 ring-line">
           <PartViewerLoader product={current.slug} />
-          <p className="pointer-events-none absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-white/80 px-3.5 py-1.5 text-sm text-steel backdrop-blur">
-            <GripVertical className="size-4" aria-hidden="true" />
+          <p className="pointer-events-none absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-white/85 px-3 py-1.5 text-xs text-steel backdrop-blur sm:bottom-4 sm:px-3.5 sm:text-sm">
+            <GripVertical className="size-3.5 sm:size-4" aria-hidden="true" />
             Drag to rotate
           </p>
         </div>
@@ -39,7 +39,7 @@ export function ProductShowroom({
         <div
           role="tablist"
           aria-label="Choose a product"
-          className="-mx-5 mt-5 flex gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
+          className="-mx-5 mt-4 flex gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:mt-5 sm:flex-wrap sm:overflow-visible sm:px-0"
         >
           {items.map((p) => {
             const active = p.slug === slug;
@@ -50,7 +50,7 @@ export function ProductShowroom({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSlug(p.slug)}
-                className={`inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-[0.95rem] font-semibold transition-colors ${
+                className={`inline-flex shrink-0 items-center gap-2 rounded-full px-3.5 py-2 text-sm font-semibold transition-colors sm:px-4 sm:py-2.5 sm:text-[0.95rem] ${
                   active ? "bg-ink text-white" : "bg-white text-ink ring-1 ring-line hover:ring-ink"
                 }`}
               >
@@ -62,7 +62,7 @@ export function ProductShowroom({
         </div>
       </div>
 
-      <div className="lg:col-span-5" role="tabpanel" aria-live="polite">
+      <div className="min-w-0 md:col-span-6 lg:col-span-5" role="tabpanel" aria-live="polite">
         {showFamily && family && <p className="text-sm font-medium text-zebu">{family.name}</p>}
         <h3 className="display mt-2 text-[clamp(1.8rem,3.4vw,2.8rem)]">{current.name}</h3>
         <p className="display-sm mt-3 text-lg text-steel">{current.tagline}</p>
@@ -102,17 +102,17 @@ export function ProductShowroom({
           ))}
         </ul>
 
-        <div className="mt-8 flex flex-wrap gap-3">
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <Link
             href={quoteHref({ part: query, category: current.family })}
-            className="inline-flex h-12 items-center rounded-full bg-zebu px-7 font-semibold text-white transition-colors hover:bg-zebu-deep"
+            className="inline-flex h-12 items-center justify-center rounded-full bg-zebu px-7 font-semibold text-white transition-colors hover:bg-zebu-deep"
           >
             Request this part
           </Link>
           {showFamily && (
             <Link
               href={`/parts/${current.family}`}
-              className="inline-flex h-12 items-center rounded-full border border-ink/20 px-7 font-semibold transition-colors hover:border-ink hover:bg-ink hover:text-white"
+              className="inline-flex h-12 items-center justify-center rounded-full border border-ink/20 px-7 font-semibold transition-colors hover:border-ink hover:bg-ink hover:text-white"
             >
               More in this family
             </Link>

@@ -143,8 +143,8 @@ export function Quote() {
 
   return (
     <section id="quote" className="bg-paper py-24 sm:py-32">
-      <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-5">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16">
+        <div className="min-w-0 lg:col-span-5">
           <h2 className="display text-[clamp(2rem,4.4vw,3.5rem)]">Tell us the part you need</h2>
           <p className="measure mt-6 text-lg text-steel">
             Send the part name or number and your truck model. We reply with availability and a
@@ -210,7 +210,7 @@ export function Quote() {
             e.preventDefault();
             sendWhatsApp();
           }}
-          className="rounded-3xl bg-white p-6 shadow-lift sm:p-10 lg:col-span-7"
+          className="min-w-0 rounded-3xl bg-white p-6 shadow-lift sm:p-10 lg:col-span-7"
         >
           <div className="grid gap-5 sm:grid-cols-2">
             <Field id="q-name" label="Your name" error={errors.name}>

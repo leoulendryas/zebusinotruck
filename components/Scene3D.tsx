@@ -177,12 +177,17 @@ function Assembly({ speed, pointer }: Rig) {
     root.current.rotation.x = THREE.MathUtils.damp(root.current.rotation.x, 0.18 - pointer.current.y * 0.14, 3, dt);
   });
 
-  const scale = Math.min(1.1, viewport.width / 8.4, viewport.height / 5.4);
+  const narrow = viewport.width < 7.2;
+  const scale = narrow
+    ? Math.min(0.95, viewport.width / 7.8, viewport.height / 5.2)
+    : Math.min(1.1, viewport.width / 8.4, viewport.height / 5.4);
+  const offsetX = narrow ? 0.35 : -0.7;
+  const offsetY = narrow ? -0.35 : -0.45;
 
   return (
     <group ref={root} scale={scale}>
       <Float speed={1.2} rotationIntensity={0.08} floatIntensity={0.35}>
-        <group position={[-0.7, -0.45, 0]}>
+        <group position={[offsetX, offsetY, 0]}>
           <group ref={gearA}>
             <mesh geometry={A.geo}>
               <meshStandardMaterial {...MATERIALS.red} />
