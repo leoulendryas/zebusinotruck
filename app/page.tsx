@@ -1,69 +1,154 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, MessageCircle, Phone } from "lucide-react";
+import { PageShell } from "@/components/PageShell";
+import { Hero } from "@/components/Hero";
+import { ProductIcon } from "@/components/icons";
+import { products, site } from "@/lib/data";
+
+const hubPages = [
+  {
+    eyebrow: "Why Zebu",
+    title: "Genuine parts, zero shortcuts",
+    text: "Why fleets, contractors, mining operators and government organizations trust Zebu Trading.",
+    href: "/why-zebu",
+    cta: "Why choose Zebu",
+  },
+  {
+    eyebrow: "Warehouse",
+    title: "900 m² in Gofa Gebreal",
+    text: "Organised by part family for fast counter pickup in Addis Ababa and dispatch across Ethiopia.",
+    href: "/warehouse",
+    cta: "See warehouse & reach",
+  },
+  {
+    eyebrow: "Our story",
+    title: "Built since 2021",
+    text: "How we grew from a focused Sinotruk importer into a trusted regional wholesale supplier.",
+    href: "/story",
+    cta: "Read our story",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <PageShell>
+      <Hero />
+
+      {/* Parts Hub Section (flows directly out of the Hero swoosh) */}
+      <section className="bg-ink pb-24 pt-10 text-white sm:pb-32 sm:pt-14">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
+            <div>
+              <p className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-zebu">
+                <span className="h-px w-6 bg-zebu" aria-hidden="true" />
+                Parts Catalog
+              </p>
+              <h2 className="display max-w-2xl text-[clamp(2rem,4.4vw,3.5rem)]">
+                Ten families of genuine Sinotruk &amp; HOWO parts
+              </h2>
+            </div>
+            <Link
+              href="/parts"
+              className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-zebu px-7 font-semibold text-white transition-colors hover:bg-zebu-deep"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              Open full catalog
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {products.map((p) => (
+              <li key={p.id}>
+                <Link
+                  href={`/parts/${p.id}`}
+                  className="group flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-zebu/60 hover:bg-white/[0.08]"
+                >
+                  <div>
+                    <span className="grid size-11 place-items-center rounded-xl bg-white/10 text-white transition-colors group-hover:bg-zebu">
+                      <ProductIcon id={p.id} className="size-5" />
+                    </span>
+                    <h3 className="display-sm mt-5 text-lg leading-snug">{p.name}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-white/60">{p.blurb}</p>
+                  </div>
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-white/75 transition-colors group-hover:text-zebu">
+                    View parts
+                    <ArrowRight className="size-3.5" aria-hidden="true" />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Explore Pages Hub */}
+      <section className="bg-paper py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="grid gap-6 md:grid-cols-3">
+            {hubPages.map((card) => (
+              <Link
+                key={card.href}
+                href={card.href}
+                className="group flex flex-col justify-between rounded-3xl bg-white p-8 shadow-lift ring-1 ring-line transition-all duration-300 hover:-translate-y-1 hover:ring-ink/20"
+              >
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-zebu">
+                    {card.eyebrow}
+                  </p>
+                  <h2 className="display-sm mt-3 text-2xl text-ink">{card.title}</h2>
+                  <p className="mt-3 text-steel">{card.text}</p>
+                </div>
+                <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-ink transition-colors group-hover:text-zebu">
+                  {card.cta}
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Quote CTA Banner */}
+      <section className="bg-white py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="flex flex-col items-start justify-between gap-8 rounded-3xl bg-ink p-8 text-white sm:p-12 lg:flex-row lg:items-center">
+            <div className="max-w-2xl">
+              <h2 className="display text-[clamp(1.9rem,4vw,3rem)]">
+                Need a part number checked today?
+              </h2>
+              <p className="measure mt-4 text-white/75">
+                Tell us your truck model and the part you need. We will confirm stock in Addis
+                Ababa and send a quote quickly.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/contact"
+                className="inline-flex h-12 items-center gap-2 rounded-full bg-zebu px-7 font-semibold text-white transition-colors hover:bg-zebu-deep"
+              >
+                Request a quote
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+              <a
+                href={`https://wa.me/${site.whatsapp.number}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-12 items-center gap-2 rounded-full border border-white/25 px-6 font-semibold text-white transition-colors hover:bg-white hover:text-ink"
+              >
+                <MessageCircle className="size-4" aria-hidden="true" />
+                WhatsApp
+              </a>
+              <a
+                href={site.phone.href}
+                className="inline-flex h-12 items-center gap-2 rounded-full border border-white/25 px-6 font-semibold text-white transition-colors hover:bg-white hover:text-ink"
+              >
+                <Phone className="size-4" aria-hidden="true" />
+                Call
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </PageShell>
   );
 }
