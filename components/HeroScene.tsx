@@ -33,7 +33,7 @@ class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean
   }
 }
 
-const Scene3D = dynamic(() => import("./Scene3D"), {
+const HeroPartsCarousel = dynamic(() => import("./HeroPartsCarousel"), {
   ssr: false,
   loading: () => <SceneFallback />,
 });
@@ -41,7 +41,7 @@ const Scene3D = dynamic(() => import("./Scene3D"), {
 export function HeroScene() {
   return (
     <SceneBoundary>
-      <Scene3D />
+      <HeroPartsCarousel />
     </SceneBoundary>
   );
 }

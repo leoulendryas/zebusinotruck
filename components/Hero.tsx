@@ -55,7 +55,7 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="relative -mx-5 h-[20rem] min-w-0 sm:-mx-8 sm:h-[28rem] lg:col-span-6 lg:mx-0 lg:-mr-[14vw] lg:h-[40rem]">
+          <div className="relative h-[22rem] min-w-0 sm:h-[28rem] lg:col-span-6 lg:h-[36rem]">
             <HeroScene />
           </div>
         </div>
