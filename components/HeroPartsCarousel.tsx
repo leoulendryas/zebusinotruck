@@ -5,8 +5,9 @@ import Link from "next/link";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
-import { products } from "@/lib/data";
-import { catalogue, type ProductSlug } from "@/lib/products";
+import { type ProductSlug } from "@/lib/products";
+import { useLanguage } from "./LanguageProvider";
+import { getCatalogue, getProducts, ui } from "@/lib/i18n";
 import { Studio } from "./three/shared";
 import { ProductModel } from "./three/products";
 
@@ -30,6 +31,10 @@ function PartRotator({ slug, speed }: { slug: ProductSlug; speed: number }) {
 }
 
 export default function HeroPartsCarousel() {
+  const { lang } = useLanguage();
+  const catalogue = getCatalogue(lang);
+  const products = getProducts(lang);
+  const t = ui[lang].common;
   const wrapRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
@@ -54,13 +59,16 @@ export default function HeroPartsCarousel() {
     };
   }, []);
 
-  const scrollToIndex = useCallback((index: number) => {
-    const el = trackRef.current;
-    if (!el) return;
-    const wrapped = (index + catalogue.length) % catalogue.length;
-    el.scrollTo({ left: wrapped * el.clientWidth, behavior: "smooth" });
-    setActive(wrapped);
-  }, []);
+  const scrollToIndex = useCallback(
+    (index: number) => {
+      const el = trackRef.current;
+      if (!el) return;
+      const wrapped = (index + catalogue.length) % catalogue.length;
+      el.scrollTo({ left: wrapped * el.clientWidth, behavior: "smooth" });
+      setActive(wrapped);
+    },
+    [catalogue.length],
+  );
 
   // Auto-advance every 3 seconds when visible and not paused.
   useEffect(() => {
@@ -77,7 +85,7 @@ export default function HeroPartsCarousel() {
     const idx = Math.round(el.scrollLeft / el.clientWidth);
     const clamped = Math.max(0, Math.min(catalogue.length - 1, idx));
     if (clamped !== active) setActive(clamped);
-  }, [active]);
+  }, [active, catalogue.length]);
 
   const familyName = (familyId: string) =>
     products.find((p) => p.id === familyId)?.shortName ?? familyId;
@@ -91,7 +99,7 @@ export default function HeroPartsCarousel() {
       onTouchEnd={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
-      className="relative h-full w-full overflow-hidden rounded-3xl bg-[radial-gradient(closest-side,#ffffff,#eceef1)] shadow-lift ring-1 ring-line"
+      className="relative h-full w-full overflow-hidden rounded-3xl bg-[radial-gradient(closest-side,#ffffff,#eceef1)] shadow-lift ring-1 ring-line dark:bg-[radial-gradient(closest-side,#242c37,#13171e)] dark:ring-white/12"
     >
       {/* Single persistent 3D Canvas */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
@@ -127,26 +135,26 @@ export default function HeroPartsCarousel() {
           >
             {/* Top row: family tag + slide counter */}
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-ink shadow-sm ring-1 ring-line/70 backdrop-blur">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-ink shadow-sm ring-1 ring-line/70 backdrop-blur dark:bg-[#1c232d]/90 dark:text-white dark:ring-white/15">
                 <span className="size-1.5 rounded-full bg-zebu" aria-hidden="true" />
                 {familyName(item.family)}
               </span>
-              <span className="rounded-full bg-white/85 px-2.5 py-1 text-xs font-semibold tabular-nums text-steel ring-1 ring-line/70 backdrop-blur">
+              <span className="rounded-full bg-white/85 px-2.5 py-1 text-xs font-semibold tabular-nums text-steel ring-1 ring-line/70 backdrop-blur dark:bg-[#1c232d]/85 dark:text-white/75 dark:ring-white/15">
                 {i + 1} / {catalogue.length}
               </span>
             </div>
 
             {/* Bottom info card */}
-            <div className="mb-5 flex items-end justify-between gap-3 rounded-2xl bg-white/90 p-3.5 shadow-sm ring-1 ring-line/70 backdrop-blur transition-colors group-hover:bg-white sm:mb-6 sm:p-4">
+            <div className="mb-5 flex items-end justify-between gap-3 rounded-2xl bg-white/90 p-3.5 shadow-sm ring-1 ring-line/70 backdrop-blur transition-colors group-hover:bg-white sm:mb-6 sm:p-4 dark:bg-[#181e27]/90 dark:ring-white/12 dark:group-hover:bg-[#1f2733]">
               <div className="min-w-0">
-                <p className="display-sm truncate text-base text-ink sm:text-xl">{item.name}</p>
+                <p className="display-sm truncate text-base text-ink sm:text-xl dark:text-white">{item.name}</p>
                 <p className="mt-0.5 truncate text-xs text-steel sm:text-sm">
                   {item.brand ? `${item.brand} · ` : ""}
                   {item.tagline}
                 </p>
               </div>
-              <span className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-ink px-3.5 text-xs font-semibold text-white transition-colors group-hover:bg-zebu sm:h-10 sm:px-4 sm:text-sm">
-                View
+              <span className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-ink px-3.5 text-xs font-semibold text-white transition-colors group-hover:bg-zebu sm:h-10 sm:px-4 sm:text-sm dark:bg-zebu dark:group-hover:bg-zebu-deep">
+                {t.view}
                 <ArrowRight className="size-3.5 sm:size-4" aria-hidden="true" />
               </span>
             </div>
@@ -162,8 +170,8 @@ export default function HeroPartsCarousel() {
           e.stopPropagation();
           scrollToIndex(active - 1);
         }}
-        aria-label="Previous 3D part"
-        className="absolute left-2.5 top-1/2 z-20 grid size-9 -translate-y-1/2 place-items-center rounded-full bg-white/85 text-ink shadow-sm ring-1 ring-line backdrop-blur transition-colors hover:bg-ink hover:text-white sm:left-3 sm:size-10"
+        aria-label={t.previousPart}
+        className="absolute left-2.5 top-1/2 z-20 grid size-9 -translate-y-1/2 place-items-center rounded-full bg-white/85 text-ink shadow-sm ring-1 ring-line backdrop-blur transition-colors hover:bg-ink hover:text-white sm:left-3 sm:size-10 dark:bg-[#1c232d]/85 dark:text-white dark:ring-white/15 dark:hover:bg-zebu"
       >
         <ChevronLeft className="size-5" aria-hidden="true" />
       </button>
@@ -174,8 +182,8 @@ export default function HeroPartsCarousel() {
           e.stopPropagation();
           scrollToIndex(active + 1);
         }}
-        aria-label="Next 3D part"
-        className="absolute right-2.5 top-1/2 z-20 grid size-9 -translate-y-1/2 place-items-center rounded-full bg-white/85 text-ink shadow-sm ring-1 ring-line backdrop-blur transition-colors hover:bg-ink hover:text-white sm:right-3 sm:size-10"
+        aria-label={t.nextPart}
+        className="absolute right-2.5 top-1/2 z-20 grid size-9 -translate-y-1/2 place-items-center rounded-full bg-white/85 text-ink shadow-sm ring-1 ring-line backdrop-blur transition-colors hover:bg-ink hover:text-white sm:right-3 sm:size-10 dark:bg-[#1c232d]/85 dark:text-white dark:ring-white/15 dark:hover:bg-zebu"
       >
         <ChevronRight className="size-5" aria-hidden="true" />
       </button>
@@ -201,7 +209,9 @@ export default function HeroPartsCarousel() {
                 scrollToIndex(i);
               }}
               className={`h-1.5 rounded-full transition-all ${
-                isCurrent ? "w-5 bg-zebu" : "w-1.5 bg-ink/25 hover:bg-ink/50"
+                isCurrent
+                  ? "w-5 bg-zebu"
+                  : "w-1.5 bg-ink/25 hover:bg-ink/50 dark:bg-white/30 dark:hover:bg-white/60"
               }`}
             />
           );

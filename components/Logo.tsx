@@ -45,7 +45,7 @@ export function Logo({
   }
 
   return (
-    <span className={`inline-flex items-center ${className}`}>
+    <span className={`inline-flex items-center dark:rounded-xl dark:bg-white dark:px-3 dark:py-1.5 ${className}`}>
       <Image
         src={src}
         alt="Zebu Trading"

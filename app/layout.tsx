@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Instrument_Sans } from "next/font/google";
+import { Archivo, Instrument_Sans, Noto_Sans_Ethiopic } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/data";
+import { LanguageProvider } from "@/components/LanguageProvider";
+import { ThemeProvider } from "@/components/ThemeProvider";
 
 /**
  * Type pairing
@@ -24,8 +26,18 @@ const body = Instrument_Sans({
   variable: "--nf-body",
 });
 
+const ethiopic = Noto_Sans_Ethiopic({
+  subsets: ["ethiopic"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+  variable: "--nf-ethiopic",
+});
+
 export const viewport: Viewport = {
-  themeColor: "#f3f4f6",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f3f4f6" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d1117" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
@@ -76,17 +88,30 @@ const jsonLd = {
   areaServed: ["Ethiopia", "East Africa"],
 };
 
+const themeInitScript = `try{var s=localStorage.getItem("zebu-theme");var d=s==="dark"||(s!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);document.documentElement.style.colorScheme=d?"dark":"light";}catch(e){}`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${display.variable} ${body.variable} ${ethiopic.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body>
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-3 focus:text-white"
-        >
-          Skip to content
-        </a>
-        {children}
+        <ThemeProvider>
+          <LanguageProvider>
+            <a
+              href="#main"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-3 focus:text-white"
+            >
+              Skip to content
+            </a>
+            {children}
+          </LanguageProvider>
+        </ThemeProvider>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

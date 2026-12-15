@@ -23,20 +23,22 @@ export function PageHeader({
   return (
     <section
       className={`relative isolate overflow-hidden pt-[4.25rem] ${
-        dark ? "bg-ink text-white" : "bg-paper text-ink"
+        dark
+          ? "bg-ink text-white dark:border-b dark:border-white/10 dark:bg-[#141922]"
+          : "bg-paper text-ink dark:border-b dark:border-line dark:bg-[#11161d] dark:text-white"
       }`}
     >
       {/* subtle studio glow */}
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute -right-24 -top-24 -z-10 h-[28rem] w-[28rem] rounded-full blur-3xl ${
-          dark ? "bg-zebu/20" : "bg-white"
+          dark ? "bg-zebu/20" : "bg-white dark:bg-white/[0.04]"
         }`}
       />
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute -left-24 bottom-0 -z-10 h-[20rem] w-[20rem] rounded-full blur-3xl ${
-          dark ? "bg-white/5" : "bg-zebu/5"
+          dark ? "bg-white/5" : "bg-zebu/5 dark:bg-zebu/12"
         }`}
       />
 
@@ -55,13 +57,13 @@ export function PageHeader({
                     <Link
                       href={c.href}
                       className={`transition-colors ${
-                        dark ? "hover:text-white" : "hover:text-ink"
+                        dark ? "hover:text-white" : "hover:text-ink dark:hover:text-white"
                       }`}
                     >
                       {c.label}
                     </Link>
                   ) : (
-                    <span className={dark ? "font-medium text-white" : "font-medium text-ink"}>
+                    <span className={dark ? "font-medium text-white" : "font-medium text-ink dark:text-white"}>
                       {c.label}
                     </span>
                   )}

@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* ---------------------------------------------------------------
    Design tokens
    paper     cool studio grey, the "photo backdrop" of the site
@@ -7,8 +9,8 @@
    zebu      the brand red
    --------------------------------------------------------------- */
 @theme inline {
-  --font-display: var(--nf-display), "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
-  --font-sans: var(--nf-body), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--nf-display), var(--nf-ethiopic), "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--nf-body), var(--nf-ethiopic), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 @theme {
@@ -20,6 +22,16 @@
   --color-zebu: #e01b24;
   --color-zebu-deep: #b5121a;
   --shadow-lift: 0 1px 2px rgb(27 32 39 / 0.06), 0 18px 40px -18px rgb(27 32 39 / 0.28);
+}
+
+.dark {
+  color-scheme: dark;
+  --color-paper: #0d1117;
+  --color-steel: #9aa4b2;
+  --color-line: #262e3a;
+  --color-zebu: #ef232d;
+  --color-zebu-deep: #c81720;
+  --shadow-lift: 0 1px 2px rgb(0 0 0 / 0.4), 0 18px 40px -18px rgb(0 0 0 / 0.75);
 }
 
 @layer base {
@@ -37,6 +49,10 @@
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+  }
+
+  .dark body {
+    color: #f1f5f9;
   }
 
   ::selection {

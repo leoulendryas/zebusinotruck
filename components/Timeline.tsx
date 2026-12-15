@@ -1,23 +1,21 @@
 "use client";
 
-import { timeline } from "@/lib/data";
 import { useInView } from "@/hooks/useInView";
+import { useLanguage } from "./LanguageProvider";
+import { getTimeline, ui } from "@/lib/i18n";
 
 export function Timeline() {
+  const { lang } = useLanguage();
+  const timeline = getTimeline(lang);
+  const t = ui[lang].storyPage;
   const { ref, inView } = useInView<HTMLOListElement>(0.25);
 
   return (
-    <section id="history" className="bg-white py-24 sm:py-32">
+    <section id="history" className="bg-white py-24 sm:py-32 dark:bg-[#11161d]">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="max-w-3xl">
-          <h2 className="display text-[clamp(2rem,4.4vw,3.5rem)]">
-            Built to meet Ethiopia&rsquo;s demand for genuine truck parts
-          </h2>
-          <p className="measure mt-6 text-lg text-steel">
-            Zebu Trading was founded to answer a simple need: trucks that run on Ethiopian roads
-            should be repaired with parts they can trust. Each year since, we have widened the range,
-            strengthened the supply chain and earned more trust.
-          </p>
+          <h2 className="display text-[clamp(2rem,4.4vw,3.5rem)]">{t.timelineTitle}</h2>
+          <p className="measure mt-6 text-lg text-steel">{t.timelineBody}</p>
         </div>
 
         <ol ref={ref} className="relative mt-16 grid gap-10 md:grid-cols-4 md:gap-8">
@@ -41,7 +39,7 @@ export function Timeline() {
             <li key={step.year} className="relative pl-10 md:pl-0 md:pt-12">
               <span
                 aria-hidden="true"
-                className={`absolute left-0 top-1.5 size-[1.4rem] rounded-full border-[5px] bg-white transition-colors duration-500 md:top-0 ${
+                className={`absolute left-0 top-1.5 size-[1.4rem] rounded-full border-[5px] bg-white transition-colors duration-500 md:top-0 dark:bg-[#11161d] ${
                   inView ? "border-zebu" : "border-line"
                 }`}
                 style={{ transitionDelay: `${i * 450}ms` }}

@@ -9,7 +9,7 @@ import { ProductIcon } from "./icons";
 function Fallback({ id }: { id?: ProductId }) {
   return (
     <div className="grid aspect-[4/3] w-full place-items-center sm:aspect-[5/4]" aria-hidden="true">
-      {id && <ProductIcon id={id} className="size-28 text-ink/15" strokeWidth={1} />}
+      {id && <ProductIcon id={id} className="size-28 text-ink/15 dark:text-white/15" strokeWidth={1} />}
     </div>
   );
 }
