@@ -31,6 +31,15 @@ export function WarehouseView() {
             <MapPin className="size-4" aria-hidden="true" />
             {t.openMaps}
           </a>
+          <a
+            href={site.secondBranch.mapUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-12 items-center gap-2 rounded-full border border-white/25 px-7 font-semibold text-white transition-colors hover:bg-white hover:text-ink"
+          >
+            <MapPin className="size-4" aria-hidden="true" />
+            {site.secondBranch.label}
+          </a>
           <Link
             href="/parts"
             className="inline-flex h-12 items-center gap-2 rounded-full border border-white/25 px-7 font-semibold text-white transition-colors hover:bg-white hover:text-ink"

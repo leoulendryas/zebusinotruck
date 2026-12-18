@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Check, GripVertical } from "lucide-react";
+import { Check } from "lucide-react";
 import { type Product } from "@/lib/products";
 import { quoteHref } from "@/lib/prefill";
 import { PartViewerLoader } from "./PartViewerLoader";
@@ -11,8 +11,8 @@ import { useLanguage } from "./LanguageProvider";
 import { getCatalogue, getProducts, ui } from "@/lib/i18n";
 
 /**
- * One 3D viewer, many products. Pick a product from the rail and the
- * model, name, part numbers and highlights all change together.
+ * One image gallery viewer, many products. Pick a product from the rail and the
+ * photo, name, part numbers and highlights all change together.
  */
 export function ProductShowroom({
   items,
@@ -38,12 +38,8 @@ export function ProductShowroom({
   return (
     <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:items-start md:gap-8 lg:gap-12">
       <div className="min-w-0 md:col-span-6 lg:col-span-7">
-        <div className="relative overflow-hidden rounded-3xl bg-[radial-gradient(closest-side,#ffffff,#eceef1)] shadow-lift ring-1 ring-line dark:bg-[radial-gradient(closest-side,#242c37,#13171e)] dark:ring-white/12">
-          <PartViewerLoader product={current.slug} />
-          <p className="pointer-events-none absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-white/85 px-3 py-1.5 text-xs text-steel backdrop-blur sm:bottom-4 sm:px-3.5 sm:text-sm dark:bg-[#1c232d]/85 dark:text-white/80 dark:ring-1 dark:ring-white/15">
-            <GripVertical className="size-3.5 sm:size-4" aria-hidden="true" />
-            {t.dragToRotate}
-          </p>
+        <div className="relative overflow-hidden rounded-3xl bg-white shadow-lift ring-1 ring-line dark:bg-[#161b22] dark:ring-white/12">
+          <PartViewerLoader key={current.slug} product={current.slug} />
         </div>
 
         <div

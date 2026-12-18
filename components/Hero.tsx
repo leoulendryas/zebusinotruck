@@ -1,6 +1,6 @@
 "use client";
 
-import { HeroScene } from "./HeroScene";
+import { HeroPartsCarousel } from "./HeroPartsCarousel";
 import { PartFinder } from "./PartFinder";
 import { useLanguage } from "./LanguageProvider";
 import { getFacts, getSite, ui } from "@/lib/i18n";
@@ -14,7 +14,7 @@ export function Hero() {
 
   return (
     <section id="top" className="relative isolate overflow-hidden pt-[4.25rem]">
-      {/* studio spotlight behind the 3D parts */}
+      {/* studio spotlight behind the parts showcase */}
       <div
         aria-hidden="true"
         className="absolute right-0 top-0 -z-10 h-[120%] w-full bg-[radial-gradient(closest-side,#ffffff_0%,rgba(255,255,255,0.7)_45%,rgba(243,244,246,0)_100%)] lg:-right-[10%] lg:w-[85%] dark:bg-[radial-gradient(closest-side,rgba(239,35,45,0.14)_0%,rgba(255,255,255,0.03)_45%,rgba(13,17,23,0)_100%)]"
@@ -61,8 +61,8 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="relative h-[22rem] min-w-0 sm:h-[28rem] lg:col-span-6 lg:h-[36rem]">
-            <HeroScene />
+          <div className="relative h-[24rem] min-w-0 sm:h-[30rem] lg:col-span-6 lg:h-[38rem]">
+            <HeroPartsCarousel />
           </div>
         </div>
 

@@ -193,14 +193,24 @@ export function Quote() {
                   <br />
                   {site.address[1]}
                 </address>
-                <a
-                  href={site.mapUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-1 inline-block font-semibold text-ink underline decoration-zebu decoration-2 underline-offset-4 hover:text-zebu dark:text-white dark:hover:text-zebu"
-                >
-                  {t.openMaps}
-                </a>
+                <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1">
+                  <a
+                    href={site.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block font-semibold text-ink underline decoration-zebu decoration-2 underline-offset-4 hover:text-zebu dark:text-white dark:hover:text-zebu"
+                  >
+                    {t.openMaps}
+                  </a>
+                  <a
+                    href={site.secondBranch.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block font-semibold text-ink underline decoration-zebu decoration-2 underline-offset-4 hover:text-zebu dark:text-white dark:hover:text-zebu"
+                  >
+                    {site.secondBranch.label}
+                  </a>
+                </div>
               </div>
             </li>
             <li className="flex gap-4">

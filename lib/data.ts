@@ -10,13 +10,18 @@ export const site = {
   tagline: "Sino truck spare parts",
   url: "https://www.zebutrading.com",
   domain: "www.zebutrading.com",
-  phone: { label: "+251 923 492 233", href: "tel:+251923492233" },
+  phone: { label: "+251 920 293 414", href: "tel:+251920293414" },
   mobile: { label: "+251 96 224 3765", href: "tel:+251962243765" },
   whatsapp: { label: "+251 920 293 414", number: "251920293414" },
   telegram: { label: "+251 920 293 414", handle: "+251920293414" },
   address: ["Gofa Gebreal, in front of Wegagen Bank", "Addis Ababa, Ethiopia"],
   mapUrl:
     "https://www.google.com/maps/search/?api=1&query=Wegagen+Bank+Gofa+Gebreal+Addis+Ababa",
+  secondBranch: {
+    label: "Branch 2",
+    address: "Addis Ababa Branch",
+    mapUrl: "https://share.google/JBW5IHRha63vR274Z",
+  },
   established: 2021,
   warehouseM2: 900,
   vision:

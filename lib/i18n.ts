@@ -25,6 +25,11 @@ const siteAm = {
   short: "ዜቡ ትሬዲንግ",
   tagline: "የሲኖትራክ መለዋወጫዎች",
   address: ["ጎፋ ገብርኤል፣ ወጋገን ባንክ ፊት ለፊት", "አዲስ አበባ፣ ኢትዮጵያ"],
+  secondBranch: {
+    label: "ሁለተኛ ቅርንጫፍ",
+    address: "አዲስ አበባ ቅርንጫፍ",
+    mapUrl: "https://share.google/JBW5IHRha63vR274Z",
+  },
   vision:
     "በኢትዮጵያና በቀጣናው ግንባር ቀደም እና እጅግ ታማኝ የሲኖትራክ እና የሆዎ የጭነት መኪና መለዋወጫ አቅራቢ መሆን።",
   mission:
@@ -351,7 +356,7 @@ export function getProducts(lang: Lang) {
 }
 
 /* ------------------------------------------------------------------ */
-/* 15 3D Showcase Products                                            */
+/* Stocked Showcase Products                                          */
 /* ------------------------------------------------------------------ */
 
 const catalogueAm: Record<
@@ -448,6 +453,48 @@ const catalogueAm: Record<
     description: "ጋቢናውን ለማንሳት በእጅ የሚሰራ የሃይድሮሊክ ፓምፕ።",
     highlights: ["ዘላቂ ግንባታ", "ለስላሳ ማንሳት", "ደህንነቱ የተጠበቀ እና አስተማማኝ"],
   },
+  "front-bumper-grille": {
+    name: "የፊት ባምፐር እና የመብራት ስብስብ",
+    tagline: "ሙሉ የፊት ጋቢና እድሳት።",
+    description: "ባምፐር፣ የፊት መብራቶች፣ የጭጋግ መብራት ክፈፎች እና መገጣጠሚያዎች።",
+    highlights: ["በቀጥታ የሚገጥም", "ጠንካራ መዋቅር", "ሙሉ የፊት ስብስብ"],
+  },
+  "suspension-bracket": {
+    name: "የሰስፔንሽን መገጣጠሚያ ብራኬት",
+    tagline: "ለከባድ ጭነት የተሰራ ጠንካራ ብረት።",
+    description: "ለአስቸጋሪ መንገዶች የተሰራ የሰስፔንሽን እና የአክሰል መደገፊያ ብራኬት።",
+    highlights: ["ከፍተኛ ጥንካሬ", "ትክክለኛ መግጠሚያ", "ለከባድ ጭነት የተገነባ"],
+  },
+  "ac-compressor": {
+    name: "የኤሲ ኮምፕሬሰር",
+    tagline: "ኦሪጅናል የጋቢና ማቀዝቀዣ አፈጻጸም።",
+    description: "ለአስተማማኝ የጋቢና አየር ማቀዝቀዣ ኦሪጅናል የሲኖትራክ ኤሲ ኮምፕሬሰር።",
+    highlights: ["ኦሪጅናል የሲኖትራክ ምርት", "ባለብዙ ግሩቭ ፑሊ", "ረጅም የአገልግሎት እድሜ"],
+  },
+  "brake-chamber": {
+    name: "የአየር ፍሬን ቻምበር እና ቫልቭ",
+    tagline: "በሙሉ ጭነት ላይ አስተማማኝ የማቆም ጉልበት።",
+    description: "ከባድ የአየር ፍሬን አክቱዌተር እና ሪሌይ ቫልቭ ከነመገጣጠሚያው።",
+    highlights: ["ወጥ የፍሬን ግፊት", "ዝገትን የሚቋቋም", "ለሲኖትራክ ትክክለኛ ልኬት"],
+  },
+  "gear-shift-lever": {
+    name: "የማርሽ መቀየሪያ ሊቨር ስብስብ",
+    tagline: "ለስላሳ እና ትክክለኛ የማርሽ አመራረጥ።",
+    description: "ሙሉ የጋቢና ማርሽ መቀየሪያ ከነመሸፈኛ ጎማው።",
+    highlights: ["ለስላሳ ሽግግር", "አቧራ የማያስገባ ሽፋን", "በቀጥታ የሚገጥም"],
+  },
+  "connecting-rod": {
+    name: "ኮኔክቲንግ ሮድ",
+    tagline: "ለከባድ የሞተር ግፊት የተሰራ ጥንካሬ።",
+    description: "በትክክል የተቀረጸ የብረት ኮኔክቲንግ ሮድ ከነብሮንዝ ቡሺንጉ።",
+    highlights: ["ጠንካራ አሎይ ብረት", "ትክክለኛ ቦር", "ለከባድ ጭነት ዘላቂ"],
+  },
+  "hydraulic-control-valve": {
+    name: "PTO እና የሃይድሮሊክ መቆጣጠሪያ ቫልቭ",
+    tagline: "አስተማማኝ የሃይድሮሊክ እና PTO አሰራር።",
+    description: "ለፓወር ቴክ-ኦፍ እና ለሃይድሮሊክ አገልግሎት የሚሆን ጠንካራ የመቆጣጠሪያ ቫልቭ።",
+    highlights: ["ከፍተኛ ግፊት የሚቋቋም", "ትክክለኛ ቫልቭ", "የማያፈስ መገጣጠሚያ"],
+  },
 };
 
 export function getCatalogue(lang: Lang): Product[] {
@@ -477,8 +524,8 @@ export const ui = {
       call: "Call",
       allRightsReserved: "All rights reserved.",
       view: "View",
-      previousPart: "Previous 3D part",
-      nextPart: "Next 3D part",
+      previousPart: "Previous part",
+      nextPart: "Next part",
     },
     header: {
       brandAria: "Zebu Trading, home",
@@ -538,17 +585,17 @@ export const ui = {
         "Search by component name, filter by truck series, or open any family to inspect what we stock in our Addis Ababa warehouse.",
       crumb: "Parts",
       whatsappDesk: "WhatsApp parts desk",
-      showroomEyebrow: "Interactive 3D Showroom",
-      showroomTitle: "Inspect 15 stocked products in 3D",
+      showroomEyebrow: "Product Showroom",
+      showroomTitle: "Inspect stocked products in detail",
       showroomDesc:
-        "Pick any product below to rotate its 3D model, check printed brands and part numbers, and request a quote straight from our Addis Ababa counter.",
+        "Pick any product below to view real part photos, check printed brands and part numbers, and request a quote straight from our Addis Ababa counter.",
       oemTitle: "Have a Sinotruk OEM part number?",
       oemBody:
         "Send the part number, truck model, or a clear photo on WhatsApp or via our quote form and our team will confirm stock and pricing.",
       openQuoteForm: "Open quote form",
     },
     showroom: {
-      dragToRotate: "Drag to rotate",
+      dragToRotate: "Genuine stocked part",
       chooseProduct: "Choose a product",
       brand: "Brand",
       partNumbers: "Part numbers",
@@ -589,14 +636,14 @@ export const ui = {
       needFastBody:
         "Request pricing and stock confirmation directly from our counter team in Gofa Gebreal.",
       askWhatsApp: "Ask on WhatsApp",
-      viewerEyebrow: "3D Product Viewer",
-      inspectIn3D: "Inspect {name} in 3D",
+      viewerEyebrow: "Product Gallery",
+      inspectIn3D: "Inspect {name} in stock",
       viewerDesc:
-        "Drag to rotate each stocked model, confirm part numbers, and send a direct quote request.",
-      systemEyebrow: "3D System Model",
+        "Browse real photos of each stocked part, confirm part numbers, and send a direct quote request.",
+      systemEyebrow: "System Showcase",
       assemblyPreview: "{name} assembly preview",
       systemDesc:
-        "Drag the interactive 3D preview to explore this system family. Ask our parts desk with your truck model or OEM part number for exact stock availability.",
+        "Explore genuine stocked components for this system family. Ask our parts desk with your truck model or OEM part number for exact stock availability.",
       stockHeading: "What we stock in this family",
       stockSub: "Select any component below to start a pre-filled quote request for your truck.",
       coreLinesCount: "{count} core component lines",
@@ -734,8 +781,8 @@ export const ui = {
       call: "ይደውሉ",
       allRightsReserved: "መብቱ በህግ የተጠበቀ ነው።",
       view: "ይመልከቱ",
-      previousPart: "ቀዳሚ 3D መለዋወጫ",
-      nextPart: "ቀጣይ 3D መለዋወጫ",
+      previousPart: "ቀዳሚ መለዋወጫ",
+      nextPart: "ቀጣይ መለዋወጫ",
     },
     header: {
       brandAria: "ዜቡ ትሬዲንግ፣ መነሻ",
@@ -795,17 +842,17 @@ export const ui = {
         "በክፍል ስም ይፈልጉ፣ በመኪና ሞዴል ያጣሩ፣ ወይም በአዲስ አበባ መጋዘናችን ያለውን ክምችት ለማየት ማንኛውንም ምድብ ይክፈቱ።",
       crumb: "መለዋወጫዎች",
       whatsappDesk: "የዋትስአፕ መለዋወጫ ክፍል",
-      showroomEyebrow: "3D የምርት ማሳያ",
-      showroomTitle: "በስቶክ ያሉ 15 ምርቶችን በ3D ይመልከቱ",
+      showroomEyebrow: "የምርት ማሳያ",
+      showroomTitle: "በስቶክ ያሉ ምርቶችን በዝርዝር ይመልከቱ",
       showroomDesc:
-        "የ3D ሞዴሉን ለማሽከርከር፣ የምርት ስሞችን እና ቁጥሮችን ለማረጋገጥ ከታች ያሉትን ምርቶች ይምረጡ እና በቀጥታ ዋጋ ይጠይቁ።",
+        "ትክክለኛ የምርት ፎቶዎችን ለማየት፣ የምርት ስሞችን እና ቁጥሮችን ለማረጋገጥ ከታች ያሉትን ምርቶች ይምረጡ እና በቀጥታ ዋጋ ይጠይቁ።",
       oemTitle: "የሲኖትራክ OEM መለዋወጫ ቁጥር አለዎት?",
       oemBody:
         "የመለዋወጫ ቁጥሩን፣ የመኪናውን ሞዴል ወይም ግልጽ ፎቶ በዋትስአፕ ወይም በዋጋ መጠየቂያ ቅጻችን ይላኩ፤ ቡድናችን ክምችቱን እና ዋጋውን ያረጋግጣል።",
       openQuoteForm: "የዋጋ መጠየቂያ ቅጽ ክፈት",
     },
     showroom: {
-      dragToRotate: "ለማሽከርከር ይጎትቱ",
+      dragToRotate: "ኦሪጅናል የስቶክ መለዋወጫ",
       chooseProduct: "ምርት ይምረጡ",
       brand: "ብራንድ",
       partNumbers: "የመለዋወጫ ቁጥሮች",
@@ -845,13 +892,13 @@ export const ui = {
       needFastTitle: "ይህን መለዋወጫ በፍጥነት ይፈልጋሉ?",
       needFastBody: "ጎፋ ገብርኤል ከሚገኘው ቢሯችን በቀጥታ የዋጋ እና የስቶክ ማረጋገጫ ይጠይቁ።",
       askWhatsApp: "በዋትስአፕ ይጠይቁ",
-      viewerEyebrow: "3D የምርት እይታ",
-      inspectIn3D: "{name}ን በ3D ይመልከቱ",
-      viewerDesc: "እያንዳንዱን ሞዴል ለማሽከርከር ይጎትቱ፣ ቁጥሮችን ያረጋግጡ እና በቀጥታ ዋጋ ይጠይቁ።",
-      systemEyebrow: "3D የስርዓት ሞዴል",
+      viewerEyebrow: "የምርት እይታ",
+      inspectIn3D: "{name}ን በዝርዝር ይመልከቱ",
+      viewerDesc: "የእያንዳንዱን ምርት ትክክለኛ ፎቶ ይመልከቱ፣ ቁጥሮችን ያረጋግጡ እና በቀጥታ ዋጋ ይጠይቁ።",
+      systemEyebrow: "የስርዓት እይታ",
       assemblyPreview: "የ{name} ቅድመ እይታ",
       systemDesc:
-        "ይህን ምድብ ለማየት የ3D ሞዴሉን ያሽከርክሩ። ትክክለኛውን ስቶክ ለማረጋገጥ የመኪናዎን ሞዴል ወይም OEM ቁጥር ይላኩልን።",
+        "በዚህ ምድብ ያሉ ኦሪጅናል መለዋወጫዎችን ይመልከቱ። ትክክለኛውን ስቶክ ለማረጋገጥ የመኪናዎን ሞዴል ወይም OEM ቁጥር ይላኩልን።",
       stockHeading: "በዚህ ምድብ በስቶክ ያሉን",
       stockSub: "ለመኪናዎ ቀድሞ የተሞላ የዋጋ ጥያቄ ለመጀመር ከታች ያለውን ማንኛውንም ክፍል ይምረጡ።",
       coreLinesCount: "{count} ዋና የመለዋወጫ አይነቶች",

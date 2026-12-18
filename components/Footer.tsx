@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { useLanguage } from "./LanguageProvider";
@@ -10,7 +11,11 @@ export function Footer() {
   const nav = getNav(lang);
   const site = getSite(lang);
   const t = ui[lang];
-  const year = new Date().getFullYear();
+  const [year, setYear] = useState(2026);
+
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
 
   return (
     <footer className="relative bg-ink text-white">
@@ -51,6 +56,11 @@ export function Footer() {
             <li>
               <a href={site.mapUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white">
                 {site.address[0]}, {site.address[1]}
+              </a>
+            </li>
+            <li>
+              <a href={site.secondBranch.mapUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                {site.secondBranch.label} — {site.secondBranch.address}
               </a>
             </li>
           </ul>
