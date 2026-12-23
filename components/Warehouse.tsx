@@ -1,10 +1,10 @@
 "use client";
 
 import { Check } from "lucide-react";
-import { products, site } from "@/lib/data";
+import { products } from "@/lib/data";
 import { Counter } from "./Counter";
 import { useLanguage } from "./LanguageProvider";
-import { getCoverage, getWarehousePoints, ui } from "@/lib/i18n";
+import { getCoverage, getSite, getWarehousePoints, ui } from "@/lib/i18n";
 
 /** Concentric rings: Addis Ababa at the centre, spreading outward. */
 function Radar() {
@@ -79,6 +79,7 @@ function Radar() {
 
 export function Warehouse() {
   const { lang } = useLanguage();
+  const site = getSite(lang);
   const warehousePoints = getWarehousePoints(lang);
   const coverage = getCoverage(lang);
   const t = ui[lang].warehousePage;

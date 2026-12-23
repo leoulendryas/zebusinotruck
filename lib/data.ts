@@ -18,8 +18,8 @@ export const site = {
   mapUrl:
     "https://www.google.com/maps/search/?api=1&query=Wegagen+Bank+Gofa+Gebreal+Addis+Ababa",
   secondBranch: {
-    label: "Branch 2",
-    address: "Addis Ababa Branch",
+    label: "Address No. 2",
+    address: "Gofa Gebreal Adebabay (Roundabout)",
     mapUrl: "https://share.google/JBW5IHRha63vR274Z",
   },
   established: 2021,
