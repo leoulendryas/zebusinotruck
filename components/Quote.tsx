@@ -166,8 +166,6 @@ export function Quote() {
               <div>
                 <p className="font-semibold">{t.phone}</p>
                 <a href={site.phone.href} className="text-steel hover:text-zebu">{site.phone.label}</a>
-                <span className="text-steel">{t.or}</span>
-                <a href={site.mobile.href} className="text-steel hover:text-zebu">{site.mobile.label}</a>
               </div>
             </li>
             <li className="flex gap-4">

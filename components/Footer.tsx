@@ -47,7 +47,6 @@ export function Footer() {
           <p className="display-sm text-lg">{t.footer.reachUs}</p>
           <ul className="mt-4 space-y-2.5 text-white/70">
             <li><a href={site.phone.href} className="hover:text-white">{site.phone.label}</a></li>
-            <li><a href={site.mobile.href} className="hover:text-white">{site.mobile.label}</a></li>
             <li>
               <a href={`https://wa.me/${site.whatsapp.number}`} target="_blank" rel="noopener noreferrer" className="hover:text-white">
                 {t.footer.whatsappTelegram} {site.whatsapp.label}

@@ -75,7 +75,7 @@ const jsonLd = {
   "@type": "AutoPartsStore",
   name: site.name,
   url: site.url,
-  telephone: "+251920293414",
+  telephone: "+251923234923",
   foundingDate: "2021",
   description:
     "Importer and wholesale supplier of Sinotruk and HOWO heavy-duty truck spare parts.",
